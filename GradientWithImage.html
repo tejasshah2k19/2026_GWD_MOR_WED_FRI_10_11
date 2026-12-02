@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Gradient with Image</title>
+    <style>
+        .banner1 {
+            height: 400px;
+
+            background-image: url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .banner {
+            /* We can place a gradient over the image. */
+            height: 400px;
+
+            background-image:
+                linear-gradient(to right, grey, transparent),
+                url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+
+
+        .banner2 {
+            /* We can place a gradient over the image. */
+            height: 400px;
+
+            background-image:
+                linear-gradient(to right,
+                    rgba(223, 237, 114, 0.4)), url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .box {
+            width: 600px;
+            height: 350px;
+
+            background-image:
+                linear-gradient(to top,
+                    black,
+                    transparent),
+                url("1.jpeg");
+
+            background-size: cover;
+            background-position: center;
+
+            color: white;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="banner1">
+        <h1>Welcome to My Website</h1>
+        <p>Learn HTML, CSS and Web Development</p>
+    </div>
+
+
+    <div class="banner">
+        <h1>Welcome to My Website</h1>
+        <p>Learn HTML, CSS and Web Development</p>
+    </div>
+
+
+    <div class="banner2">
+        <h1>Welcome to My Website</h1>
+        <p>Learn HTML, CSS and Web Development</p>
+    </div>
+
+
+    <div class="box">
+        <h1>Explore Nature</h1>
+        <p>Discover beautiful destinations</p>
+    </div>
+</body>
+
+</html>

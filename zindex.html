@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Z Index Tutorial</title>
+    <style>
+        .box {
+            width: 200px;
+            height: 150px;
+            color: white;
+            font-size: 25px;
+            text-align: center;
+            padding-top: 50px;
+            box-sizing: border-box;
+            position: absolute;
+        }
+
+        .red {
+            background-color: red;
+            left:100px;
+            top:100px;
+            z-index: 3;
+        }
+
+        .blue {
+            background-color: blue;
+            top:150px;
+            left:150px;
+            z-index: 2;
+        }
+        .green{
+            background-color: green;
+            top:200px;
+            left:200px;
+            z-index: 10;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box red">
+        Red Box
+    </div>
+
+    <div class="box blue">
+        Blue Box
+    </div>
+
+    <div class="box green">
+        Green Box
+    </div>
+
+</body>
+
+</html>

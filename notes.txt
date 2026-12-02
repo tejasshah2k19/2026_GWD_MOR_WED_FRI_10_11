@@ -102,3 +102,22 @@ letter-spacing
 word-spacing 
 text-indent 
 text-shadow 
+
+
+------------------------------------------------------------------------------
+
+Gradient 
+
+solid color 
+
+mixture 
+
+linear-gradient
+
+
+Radial Gradient
+Linear Gradient: Colors flow along a line.
+
+Radial Gradient: Colors spread outward from a central point, forming a circular or elliptical pattern.
+
+background: radial-gradient(color1, color2);

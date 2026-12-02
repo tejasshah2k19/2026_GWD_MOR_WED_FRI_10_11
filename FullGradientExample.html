@@ -1,0 +1,572 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSS Gradients with Images</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #222;
+        }
+
+        header {
+            background: linear-gradient(to right, #141e30, #243b55);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        header h1 {
+            margin-bottom: 15px;
+        }
+
+        header p {
+            color: #ddd;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 30px auto;
+        }
+
+        .section-title {
+            margin: 40px 0 20px;
+            border-left: 5px solid #2563eb;
+            padding-left: 15px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            padding: 15px;
+        }
+
+        .card p {
+            padding: 0 15px 15px;
+            color: #555;
+        }
+
+        .image-box {
+            height: 300px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: 0.6s;
+        }
+
+        /* 1. Grayscale */
+
+        .grayscale img {
+            filter: grayscale(100%);
+        }
+
+        /* 2. Grayscale to color on hover */
+
+        .color-hover img {
+            filter: grayscale(100%);
+        }
+
+        .color-hover:hover img {
+            filter: grayscale(0%);
+        }
+
+        /* 3. Black gradient from bottom */
+
+        .black-bottom {
+            background-image:
+                linear-gradient(to top,
+                    rgba(0,0,0,0.9),
+                    transparent 75%),
+                url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* 4. Black gradient from left */
+
+        .black-left {
+            background-image:
+                linear-gradient(to right,
+                    rgba(0,0,0,0.85),
+                    transparent),
+                url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* 5. Black to white gradient */
+
+        .black-white {
+            background-image:
+                linear-gradient(to right,
+                    rgba(0,0,0,0.8),
+                    rgba(255,255,255,0.3)),
+                url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* 6. Blue gradient */
+
+        .blue-gradient {
+            background-image:
+                linear-gradient(to right,
+                    rgba(0,50,150,0.9),
+                    rgba(0,200,255,0.3)),
+                url("https://images.unsplash.com/photo-1518770660439-4636190af475");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* 7. Pink and purple gradient */
+
+        .pink-gradient {
+            background-image:
+                linear-gradient(to right,
+                    rgba(255,0,100,0.7),
+                    rgba(100,0,255,0.7)),
+                url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* 8. Radial gradient */
+
+        .radial-gradient {
+            background-image:
+                radial-gradient(circle,
+                    rgba(255,255,255,0.1),
+                    rgba(0,0,0,0.9)),
+                url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* 9. Multiple gradients */
+
+        .multiple-gradient {
+            background-image:
+                linear-gradient(to right,
+                    rgba(0,0,0,0.8),
+                    transparent),
+                linear-gradient(to top,
+                    rgba(0,0,0,0.6),
+                    transparent),
+                url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* 10. Zoom on hover */
+
+        .zoom:hover img {
+            transform: scale(1.2);
+        }
+
+        /* 11. Grayscale and zoom */
+
+        .gray-zoom img {
+            filter: grayscale(100%);
+        }
+
+        .gray-zoom:hover img {
+            filter: grayscale(0%);
+            transform: scale(1.1);
+        }
+
+        /* 12. Gradient overlay card */
+
+        .overlay-card .overlay {
+            position: absolute;
+            inset: 0;
+
+            background: linear-gradient(to top,
+                rgba(0,0,0,0.9),
+                transparent 75%);
+
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+
+            color: white;
+            padding: 25px;
+        }
+
+        .overlay-card img {
+            transition: 0.5s;
+        }
+
+        .overlay-card:hover img {
+            transform: scale(1.1);
+        }
+
+        /* 13. Colored gradient hover */
+
+        .gradient-hover .overlay {
+            position: absolute;
+            inset: 0;
+
+            background: linear-gradient(
+                to top,
+                rgba(0,0,0,0.8),
+                transparent
+            );
+
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+
+            padding: 25px;
+            color: white;
+        }
+
+        .gradient-hover:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Hero section */
+
+        .hero {
+            height: 450px;
+
+            background-image:
+                linear-gradient(to right,
+                    rgba(0,0,0,0.85),
+                    rgba(0,0,0,0.2)),
+                url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee");
+
+            background-size: cover;
+            background-position: center;
+
+            display: flex;
+            align-items: center;
+
+            padding: 40px;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 25px;
+        }
+
+        .hero button {
+            background: orange;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .hero button:hover {
+            background: darkorange;
+            transform: scale(1.05);
+        }
+
+        footer {
+            background: #141e30;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+        }
+
+        @media(max-width: 600px) {
+            .hero h1 {
+                font-size: 35px;
+            }
+
+            .hero {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>CSS Gradients with Images</h1>
+    <p>Live Working Examples of CSS Image Effects</p>
+</header>
+
+<div class="container">
+
+    <!-- 1 -->
+    <h2 class="section-title">1. Grayscale Image</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="image-box grayscale">
+                <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e">
+            </div>
+
+            <h3>Black & White Image</h3>
+
+            <p>
+                Using filter: grayscale(100%)
+            </p>
+        </div>
+
+        <!-- 2 -->
+        <div class="card">
+            <div class="image-box color-hover">
+                <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e">
+            </div>
+
+            <h3>Black & White to Color</h3>
+
+            <p>
+                Hover over the image to bring back color.
+            </p>
+        </div>
+
+        <!-- 10 -->
+        <div class="card">
+            <div class="image-box zoom">
+                <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee">
+            </div>
+
+            <h3>Zoom on Hover</h3>
+
+            <p>
+                Hover over the image to zoom.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- 3 -->
+    <h2 class="section-title">2. Black Gradient Overlay</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="image-box black-bottom">
+            </div>
+
+            <h3>Bottom Black Gradient</h3>
+
+            <p>
+                Dark gradient from bottom to top.
+            </p>
+        </div>
+
+        <!-- 4 -->
+        <div class="card">
+            <div class="image-box black-left">
+            </div>
+
+            <h3>Left Black Gradient</h3>
+
+            <p>
+                Dark gradient from left to right.
+            </p>
+        </div>
+
+        <!-- 5 -->
+        <div class="card">
+            <div class="image-box black-white">
+            </div>
+
+            <h3>Black to White Gradient</h3>
+
+            <p>
+                Transparent black to transparent white.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- 6 -->
+    <h2 class="section-title">3. Color Gradients</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="image-box blue-gradient">
+            </div>
+
+            <h3>Blue Gradient</h3>
+
+            <p>
+                Blue transparent gradient overlay.
+            </p>
+        </div>
+
+        <!-- 7 -->
+        <div class="card">
+            <div class="image-box pink-gradient">
+            </div>
+
+            <h3>Pink & Purple Gradient</h3>
+
+            <p>
+                Creative colorful image overlay.
+            </p>
+        </div>
+
+        <!-- 8 -->
+        <div class="card">
+            <div class="image-box radial-gradient">
+            </div>
+
+            <h3>Radial Gradient</h3>
+
+            <p>
+                Gradient spread from the center.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- 9 -->
+    <h2 class="section-title">4. Multiple Gradients</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="image-box multiple-gradient">
+            </div>
+
+            <h3>Multiple Overlay Gradients</h3>
+
+            <p>
+                Left and bottom gradients combined.
+            </p>
+        </div>
+
+        <!-- 11 -->
+        <div class="card">
+            <div class="image-box gray-zoom">
+                <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e">
+            </div>
+
+            <h3>Grayscale + Color + Zoom</h3>
+
+            <p>
+                Hover to convert to color and zoom.
+            </p>
+        </div>
+
+        <!-- 12 -->
+        <div class="card">
+            <div class="image-box overlay-card">
+                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b">
+
+                <div class="overlay">
+                    <h2>Mountain</h2>
+                    <p>Explore the beauty</p>
+                </div>
+            </div>
+
+            <h3>Text with Gradient</h3>
+
+            <p>
+                Text is displayed over a gradient overlay.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- 13 -->
+    <h2 class="section-title">5. Professional Image Card</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="image-box gradient-hover">
+
+                <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee">
+
+                <div class="overlay">
+                    <h2>Travel</h2>
+                    <p>Discover new destinations</p>
+                </div>
+
+            </div>
+
+            <h3>Travel Card</h3>
+
+            <p>
+                Hover to zoom with gradient overlay.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- 14 -->
+<h2 class="section-title container">6. Full Website Hero Section</h2>
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>Explore the World</h1>
+
+        <p>
+            Discover beautiful destinations,
+            explore nature and create unforgettable memories.
+        </p>
+
+        <button>Explore Now</button>
+
+    </div>
+
+</section>
+
+<footer>
+    <h3>CSS Gradient Practical</h3>
+    <p>Learn HTML and CSS step by step</p>
+</footer>
+
+</body>
+</html>

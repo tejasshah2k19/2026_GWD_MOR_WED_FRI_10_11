@@ -27,3 +27,93 @@ background-position
 background-attachment
 
 ---------------------------------------------
+
+
+gradient 
+
+linear-gradient(color1,color2)
+linear-gradient(direction,color1,color2)
+
+background:linear-gradient(blue,red);
+
+background: linear-gradient(to bottom, blue, red);
+background: linear-gradient(to right, blue, red);
+background: linear-gradient(to left, blue, red);
+background: linear-gradient(to top, blue, red);
+
+Degree	Direction
+0deg	Bottom to Top
+90deg	Left to Right
+180deg	Top to Bottom
+270deg	Right to Left
+
+background: linear-gradient(90deg, blue, red);
+background: linear-gradient(45deg, blue, red);
+
+
+background: linear-gradient(to right, blue, red,green);
+
+
+background: linear-gradient(
+    to right,
+    red,
+    orange,
+    yellow,
+    green,
+    blue,
+    purple
+);
+
+
+
+.box {
+    background: linear-gradient(
+        to right,
+        red 0%,
+        yellow 50%,
+        blue 100%
+    );
+}
+
+red 0% – red starts at the beginning.
+yellow 50% – yellow is positioned at 50%.
+blue 100% – blue ends at the last point
+
+
+background: radial-gradient(color1, color2);
+
+.box {
+    width: 300px;
+    height: 200px;
+
+    background: radial-gradient(yellow, blue);
+}
+
+background: radial-gradient(
+    circle,
+    white,
+    yellow,
+    orange,
+    red
+);
+
+A conic-gradient() rotates colors around a central point.
+
+
+background: conic-gradient(red, yellow, blue, red);
+
+
+.box {
+    width: 300px;
+    height: 200px;
+
+    background: conic-gradient(
+        red,
+        yellow,
+        blue,
+        red
+    );
+}
+
+
+
